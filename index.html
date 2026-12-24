@@ -1073,6 +1073,8 @@
       const isHorror = data.group === "horror";
       const panel = document.createElement("div");
       panel.dataset.inlinePanelFor = key;
+      panel.style.flexBasis = "100%";
+      panel.style.width = "100%";
       panel.className = "node-inline-panel w-full basis-full rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 sm:p-3.5 select-text shadow-sm "
         + (isHorror ? "text-sm" : "text-xs");
 
