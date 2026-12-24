@@ -1069,54 +1069,112 @@
       });
     });
 
+    function buildInlinePanel(key, data, triggerBtn) {
+      const isHorror = data.group === "horror";
+      const panel = document.createElement("div");
+      panel.dataset.inlinePanelFor = key;
+      panel.className = "node-inline-panel w-full basis-full rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 sm:p-3.5 select-text shadow-sm "
+        + (isHorror ? "text-sm" : "text-xs");
+
+      const wrap = document.createElement("div");
+      wrap.className = data.image
+        ? "flex flex-col sm:flex-row gap-3.5 items-start"
+        : "space-y-1.5";
+
+      if (data.image) {
+        const imgBtn = document.createElement("button");
+        imgBtn.type = "button";
+        imgBtn.className = "shrink-0 p-0 border-0 bg-transparent";
+        imgBtn.title = "Открыть концепт на весь экран в оригинальном качестве";
+        const img = document.createElement("img");
+        img.src = data.image;
+        img.alt = data.title || "Концепт";
+        img.className = "w-40 sm:w-44 max-h-48 rounded-lg border border-[var(--border)] object-cover bg-black/40 hover:opacity-90 transition cursor-zoom-in";
+        imgBtn.appendChild(img);
+        imgBtn.addEventListener("click", () => {
+          openLightbox(data.fullImage || data.image, data.image, data.title);
+        });
+        wrap.appendChild(imgBtn);
+      }
+
+      const body = document.createElement("div");
+      body.className = "space-y-1.5 min-w-0 flex-1 w-full";
+
+      const header = document.createElement("div");
+      header.className = "flex items-start justify-between gap-2";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = isHorror ? "font-bold text-[var(--foreground)]" : "font-semibold text-[var(--foreground)]";
+      titleEl.textContent = data.title || "";
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.title = "Свернуть";
+      closeBtn.className = "shrink-0 px-1.5 py-0.5 rounded text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--secondary)] transition cursor-pointer";
+      closeBtn.textContent = "✕";
+      closeBtn.addEventListener("click", () => {
+        panel.classList.add("hidden");
+        triggerBtn.setAttribute("aria-expanded", "false");
+        triggerBtn.classList.remove("ring-1", "ring-[var(--primary)]");
+        const ch = triggerBtn.querySelector(".chevron");
+        if (ch) ch.style.transform = "rotate(0deg)";
+      });
+
+      header.appendChild(titleEl);
+      header.appendChild(closeBtn);
+      body.appendChild(header);
+
+      const descEl = document.createElement("div");
+      descEl.className = "text-[var(--muted-foreground)] leading-relaxed";
+      String(data.desc || "").split(/\n+/).filter(Boolean).forEach((para) => {
+        const p = document.createElement("p");
+        p.className = "mb-2 last:mb-0 leading-relaxed";
+        p.textContent = para.trim();
+        descEl.appendChild(p);
+      });
+      body.appendChild(descEl);
+
+      const cmdsEl = document.createElement("div");
+      cmdsEl.className = "hidden pt-1 space-y-1";
+      renderCommands(cmdsEl, data.commands);
+      body.appendChild(cmdsEl);
+
+      if (data.rel) {
+        const relEl = document.createElement("div");
+        relEl.className = "text-xs text-[var(--link)] pt-0.5";
+        relEl.textContent = data.rel;
+        body.appendChild(relEl);
+      }
+
+      wrap.appendChild(body);
+      panel.appendChild(wrap);
+      return panel;
+    }
+
     document.querySelectorAll(".node-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.getAttribute("data-node");
         const data = NODES[key];
         if (!data) return;
 
-        const group = data.group;
-        const panel = document.getElementById("panel-" + group);
         const isAlreadyOpen = btn.getAttribute("aria-expanded") === "true";
+        let panel = btn.nextElementSibling;
+        if (!panel || panel.dataset.inlinePanelFor !== key) {
+          panel = buildInlinePanel(key, data, btn);
+          btn.insertAdjacentElement("afterend", panel);
+        }
 
-        document.querySelectorAll(`[data-group="${group}"] .node-btn`).forEach((b) => {
-          b.setAttribute("aria-expanded", "false");
-          const ch = b.querySelector(".chevron");
-          if (ch) ch.style.transform = "rotate(0deg)";
-        });
-
+        const ch = btn.querySelector(".chevron");
         if (isAlreadyOpen) {
           panel.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+          btn.classList.remove("ring-1", "ring-[var(--primary)]");
+          if (ch) ch.style.transform = "rotate(0deg)";
         } else {
-          btn.setAttribute("aria-expanded", "true");
-          const ch = btn.querySelector(".chevron");
-          if (ch) ch.style.transform = "rotate(90deg)";
-          document.getElementById("title-" + group).textContent = data.title;
-          const descEl = document.getElementById("desc-" + group);
-          descEl.innerHTML = "";
-          String(data.desc || "").split(/\n+/).filter(Boolean).forEach((para) => {
-            const p = document.createElement("p");
-            p.className = "mb-2 last:mb-0 leading-relaxed";
-            p.textContent = para.trim();
-            descEl.appendChild(p);
-          });
-          renderCommands(document.getElementById("cmds-" + group), data.commands);
-          document.getElementById("link-" + group).textContent = data.rel;
-          const imgLink = document.getElementById("img-link-" + group);
-          const imgEl = document.getElementById("img-" + group);
-          if (imgLink && imgEl) {
-            if (data.image) {
-              imgEl.src = data.image;
-              imgEl.alt = data.title;
-              imgLink.dataset.fullSrc = data.fullImage || data.image;
-              imgLink.dataset.fallbackSrc = data.image;
-              imgLink.dataset.imgTitle = data.title;
-              imgLink.classList.remove("hidden");
-            } else {
-              imgLink.classList.add("hidden");
-            }
-          }
           panel.classList.remove("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.classList.add("ring-1", "ring-[var(--primary)]");
+          if (ch) ch.style.transform = "rotate(90deg)";
         }
       });
     });
