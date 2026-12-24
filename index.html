@@ -646,6 +646,9 @@
                 <button type="button" data-node="h-magnetic-emitter" aria-expanded="false" class="node-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium transition cursor-pointer">
                   <span class="chevron text-[var(--muted-foreground)] transition-transform">▸</span> Магнитный излучатель
                 </button>
+                <button type="button" data-node="h-mop" aria-expanded="false" class="node-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium transition cursor-pointer">
+                  <span class="chevron text-[var(--muted-foreground)] transition-transform">▸</span> Швабра и текучая 3D-кровь
+                </button>
               </div>
             </div>
             <div>
@@ -662,6 +665,9 @@
                 </button>
                 <button type="button" data-node="h-the-lamb" aria-expanded="false" class="node-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium transition cursor-pointer">
                   <span class="chevron text-[var(--muted-foreground)] transition-transform">▸</span> Агнец (The Lamb / The Holy Ghost)
+                </button>
+                <button type="button" data-node="h-flying-guts" aria-expanded="false" class="node-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--card)] hover:bg-[var(--secondary)] border border-[var(--border)] text-xs font-medium transition cursor-pointer">
+                  <span class="chevron text-[var(--muted-foreground)] transition-transform">▸</span> Летающие кишки
                 </button>
               </div>
             </div>
@@ -724,6 +730,28 @@
           { label: "/give @s trevorswaves:large_battery 4", copy: "/give @s trevorswaves:large_battery 4", hint: "выдать 4 Большие батареи" }
         ],
         rel: "Раздел 2.4 — Гаджеты и связь"
+      },
+      "h-mop": {
+        group: "horror",
+        image: "mop_blood_concept_v1_1798148611659.jpg",
+        fullImage: "mop_blood_concept_v1_1798148611659.jpg",
+        title: "Швабра и реалистичная текучая 3D-кровь",
+        desc: "Новая система реалистичной объёмной 3D-крови (общая для мяса Чарли и Летающих кишок): глянцевые маленькие и крупные капли, лужи на любых гранях блоков, перелив через край ступенек и медленные вязкие потёки вниз по вертикальным стенам. Кровь остаётся на поверхностях 5–7 минут после исчезновения источника.\n\nШвабра (3D-модель с деревянной ручкой, оцинкованным зажимом и 18 живыми прядями тряпки): пряди реагируют на ходьбу, повороты и прыжки, а при удержании ПКМ по блоку проигрывается анимация протирания — тряпка прижимается к блоку и оттирает кровь.\n\nПо мере вытирания кончики тряпки пропитываются кровью и краснеют (на 95–100% оттирает хуже). Споласкивается ПКМ по воде или котлу с водой.",
+        commands: [
+          { label: "/give @s trevorswaves:mop", copy: "/give @s trevorswaves:mop", hint: "выдать Швабру" }
+        ],
+        rel: "Раздел 2.4 — Гаджеты и предметы"
+      },
+      "h-flying-guts": {
+        group: "horror",
+        image: "flying_guts_concept_v1_1798148611651.jpg",
+        fullImage: "flying_guts_concept_v1_1798148611651.jpg",
+        title: "Летающие кишки (недоразвитый Агнец)",
+        desc: "Недоразвитая версия Агнца без головы, шеи и конечностей — влажный извивающийся комок тёмно-багровой плоти и кишечных петель. Умеет и ползать, и неуклюже летать, постоянно случайно врезаясь в деревья и стёкла со шлепком и пятнами крови (видит сквозь стекло; оставляет кровавый след и капает кровью в полёте).\n\nПитание и рост: ест сырое мясо и буквально присасывается к телу жертвы, постепенно вырастая от маленького комка (0.42 блока) до гигантского клубка чуть крупнее игрока (~2.15 блока). При росте толщина волокон остаётся прежней, а их количество растёт с 10 до 46! Со среднего размера начинает наносить урон, на максимальном сильно замедляет и больно высасывает HP (14–54 HP, убивается обычным оружием).\n\nКак сбросить: удар друга по кишкам на теле, включённый Магнитный излучатель, быстрая серия прыжков/приседаний, либо нырнуть в воду/лаву (в воде кишки всплывают, взлетают и парят над водой в ожидании жертвы или улетают на берег в засаду).",
+        commands: [
+          { label: "/summon trevorswaves:flying_guts", copy: "/summon trevorswaves:flying_guts", hint: "призвать Летающие кишки" }
+        ],
+        rel: "6. Бестиарий → недоразвитая форма Агнца"
       },
       "h-void-nugget": {
         group: "horror",
