@@ -1160,6 +1160,18 @@
         if (!data) return;
 
         const isAlreadyOpen = btn.getAttribute("aria-expanded") === "true";
+
+        // Close any other currently open inline panel so at most ONE is open at a time
+        document.querySelectorAll(".node-btn[aria-expanded='true']").forEach((otherBtn) => {
+          otherBtn.setAttribute("aria-expanded", "false");
+          otherBtn.classList.remove("ring-1", "ring-[var(--primary)]");
+          const otherCh = otherBtn.querySelector(".chevron");
+          if (otherCh) otherCh.style.transform = "rotate(0deg)";
+        });
+        document.querySelectorAll(".node-inline-panel").forEach((p) => p.classList.add("hidden"));
+
+        if (isAlreadyOpen) return;
+
         let panel = btn.nextElementSibling;
         if (!panel || panel.dataset.inlinePanelFor !== key) {
           panel = buildInlinePanel(key, data, btn);
@@ -1167,17 +1179,10 @@
         }
 
         const ch = btn.querySelector(".chevron");
-        if (isAlreadyOpen) {
-          panel.classList.add("hidden");
-          btn.setAttribute("aria-expanded", "false");
-          btn.classList.remove("ring-1", "ring-[var(--primary)]");
-          if (ch) ch.style.transform = "rotate(0deg)";
-        } else {
-          panel.classList.remove("hidden");
-          btn.setAttribute("aria-expanded", "true");
-          btn.classList.add("ring-1", "ring-[var(--primary)]");
-          if (ch) ch.style.transform = "rotate(90deg)";
-        }
+        panel.classList.remove("hidden");
+        btn.setAttribute("aria-expanded", "true");
+        btn.classList.add("ring-1", "ring-[var(--primary)]");
+        if (ch) ch.style.transform = "rotate(90deg)";
       });
     });
 
