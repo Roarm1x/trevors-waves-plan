@@ -1103,7 +1103,7 @@
       panel.dataset.inlinePanelFor = key;
       panel.style.flexBasis = "100%";
       panel.style.width = "100%";
-      panel.className = "node-inline-panel w-full basis-full rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 sm:p-3.5 select-text shadow-sm "
+      panel.className = "node-inline-panel w-full mt-2 rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 sm:p-3.5 select-text shadow-sm "
         + (isHorror ? "text-sm" : "text-xs");
 
       const wrap = document.createElement("div");
@@ -1200,10 +1200,24 @@
 
         if (isAlreadyOpen) return;
 
-        let panel = btn.nextElementSibling;
-        if (!panel || panel.dataset.inlinePanelFor !== key) {
+        // Place description panel right BELOW the entire button row of this sub-chapter
+        // so all buttons of the sub-chapter always stay neatly above the opened text!
+        const btnRow = btn.parentElement;
+        let panel = btnRow.querySelector(":scope + .node-inline-panel[data-inline-panel-for='" + key + "']");
+        if (!panel) {
+          // Check siblings immediately following btnRow
+          let sib = btnRow.nextElementSibling;
+          while (sib && sib.classList.contains("node-inline-panel")) {
+            if (sib.dataset.inlinePanelFor === key) {
+              panel = sib;
+              break;
+            }
+            sib = sib.nextElementSibling;
+          }
+        }
+        if (!panel) {
           panel = buildInlinePanel(key, data, btn);
-          btn.insertAdjacentElement("afterend", panel);
+          btnRow.insertAdjacentElement("afterend", panel);
         }
 
         const ch = btn.querySelector(".chevron");
