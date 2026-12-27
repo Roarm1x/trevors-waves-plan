@@ -3,7 +3,7 @@ import re
 import shutil
 
 SRC_DIR = r"C:\Users\user\.gemini\antigravity\brain\a853e1ef-4498-44da-ab47-6f0fde5dae7b"
-DST_DIR = r"C:\Users\user\.gemini\antigravity\scratch\trevors-waves-plan"
+DST_DIR = r"C:\Users\user\Desktop\vscodeprojects\trevors-waves-plan"
 
 os.makedirs(DST_DIR, exist_ok=True)
 with open(os.path.join(SRC_DIR, "mod_concept_plan.html"), "r", encoding="utf-8") as f:
