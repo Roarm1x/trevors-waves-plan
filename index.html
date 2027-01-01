@@ -784,8 +784,8 @@
         title: "Сырные головки 1980-х (2 сорта, 8 долек)",
         desc: "Два отдельных сорта круглых 3D-головок сыра: обычная жёлтая с дырками (крафт: 4 ведра молока крестом + коричневый гриб) и выдержанная в красном воске (тот же крафт + 4 пчелиные соты по углам).\nПКМ любым мечом по стоящей головке отрезает 1 из 8 треугольных долек без потери прочности меча — ломтик выпадает прямо на месте головки. Обычный ломтик — обычный перекус (4 голода, обычная скорость еды); выдержанный восковой — плотный паёк (6 голода, высокое насыщение, можно есть всегда, снимает Отравление/Тошноту/Голод без сброса баффов). При ломании всегда выпадает сама головка с сохранённым остатком долек (целые 8/8 стакаются). Совместимы с верхним полублоком на полках и спавнятся в сырной секции заброшенных магазинов.",
         commands: [
-          { label: "Выдать обычную сырную головку", cmd: "/give @p trevorswaves:cheese_wheel" },
-          { label: "Выдать выдержанную головку в воске", cmd: "/give @p trevorswaves:waxed_cheese_wheel" }
+          { label: "/give @p trevorswaves:cheese_wheel", copy: "/give @p trevorswaves:cheese_wheel", hint: "Выдать обычную сырную головку" },
+          { label: "/give @p trevorswaves:waxed_cheese_wheel", copy: "/give @p trevorswaves:waxed_cheese_wheel", hint: "Выдать выдержанную головку в воске" }
         ],
         rel: "Связано: Заброшенные магазины 1980-х (сырная секция), Полки с шагом 0.5 блока"
       },
@@ -840,9 +840,9 @@
         title: "Заброшенные магазины 1980-х (4 вида, 3 состояния)",
         desc: "Генерируются чаще рядом с деревнями (равнины, луга, саванна, тайга) и реже в лесах. Четыре архитектурных вида: обычный угловой магазин, большой супермаркет с 3 кассами и вывеской, магазин с сырым подвалом и комбинированный комплекс из двух соединённых магазинов с общим подвалом. Три состояния: пыльный заброшенный (паутина, трещины, битые витрины, половина ламп погасла), лиминальный (чистый, «застывший во времени») и пустой (вынесенные полки).\nДвойные железные двери с кнопками снаружи и плитами изнутри, заброшенные кассы, деревянные стеллажи с 3D-упаковками еды (в 90% случаев каждая еда в своей секции). В подсобках и подвалах — бочки/сундуки со стеклянными бутылками, батарейками, пачками еды и редко Шваброй (радио и излучателя там нет). Внутри с шансом 20% прячутся 1–4 Лил Наггета (прямо на полках среди крекеров и в проходах), а с очень редким шансом 5% — Летающие кишки в тёмных углах или подвале.",
         commands: [
-          { label: "Найти ближайший магазин в мире", cmd: "/locate structure trevorswaves:abandoned_store" },
-          { label: "Построить обычный / большой / с подвалом / комбинированный", cmd: "/store regular dusty" },
-          { label: "Состояния: dusty | liminal | empty", cmd: "/store combined liminal" }
+          { label: "/locate structure trevorswaves:abandoned_store", copy: "/locate structure trevorswaves:abandoned_store", hint: "Найти ближайший магазин в мире" },
+          { label: "/store regular dusty", copy: "/store regular dusty", hint: "Построить обычный / большой / с подвалом / комбинированный" },
+          { label: "/store combined liminal", copy: "/store combined liminal", hint: "Состояния: dusty | liminal | empty" }
         ],
         rel: "Связано: 3D-упаковки еды 1980-х, Лил Наггет (прятки на полках с крекерами), Летающие кишки, Швабра"
       },
@@ -857,9 +857,9 @@
         title: "Заброшенная сторожка (8 вариаций из древесины леса)",
         desc: "Маленький обветшалый деревянный домик в 8 архитектурных видах (A: двускатная с крыльцом, B: односкатная с дровником, C: на мшистых сваях, D: узкая с трубой, E: вышка с дозорным балконом, F: Г-образная с двориком, G: треугольный шалаш A-Frame, H: приземистый пост со ставнями), полностью адаптирующийся под породу леса. Появляется в ~500 блоках от сгенерированных гнёзд обезьян (~50% шанс). Внутри пусто: стол с фонарём и сундук (90% Потрёпанный дневник + припасы), снаружи иногда тюки сена.",
         commands: [
-          { label: "Найти ближайшую сторожку в мире", cmd: "/locate structure trevorswaves:watchman_cabin" },
-          { label: "Построить случайную (или a / b / c / d / e / f / g / h)", cmd: "/cabin" },
-          { label: "Вышка E / Г-образная F / Шалаш G / Пост H", cmd: "/cabin e" }
+          { label: "/locate structure trevorswaves:watchman_cabin", copy: "/locate structure trevorswaves:watchman_cabin", hint: "Найти ближайшую сторожку в мире" },
+          { label: "/cabin", copy: "/cabin", hint: "Построить случайную (или a / b / c / d / e / f / g / h)" },
+          { label: "/cabin e", copy: "/cabin e", hint: "Вышка E / Г-образная F / Шалаш G / Пост H" }
         ]
       },
       "h-radio": {
@@ -1238,7 +1238,10 @@
       commands.forEach((item) => {
         const row = document.createElement("button");
         row.type = "button";
-        row.title = "Нажми, чтобы скопировать: " + item.copy;
+        const copyVal = item.copy || item.cmd || item.label || "";
+        const labelVal = (item.cmd && !item.copy && !item.hint) ? item.cmd : (item.label || copyVal);
+        const hintVal = item.hint || ((item.cmd && !item.copy) ? item.label : "");
+        row.title = "Нажми, чтобы скопировать: " + copyVal;
         row.className = "w-full text-left flex flex-wrap items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-[var(--background)] hover:bg-[var(--secondary)] border border-[var(--border)] transition cursor-pointer";
 
         const left = document.createElement("div");
@@ -1246,11 +1249,11 @@
 
         const code = document.createElement("code");
         code.className = "font-mono font-semibold text-[var(--primary)] break-all";
-        code.textContent = item.label;
+        code.textContent = labelVal;
 
         const hint = document.createElement("span");
         hint.className = "text-[var(--muted-foreground)]";
-        hint.textContent = "— " + item.hint;
+        hint.textContent = hintVal ? ("— " + hintVal) : "";
 
         left.appendChild(code);
         left.appendChild(hint);
